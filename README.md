@@ -1,1 +1,2 @@
-# SHO-Theme-Studio
+# SHO Theme Studio
+Independent static design preview; no application JS, live API integrations, account data, or production publish. Original source commit: fb112cf4fff51d8b63eb7c5d69dc44d471806046 in berlet-app. The sanitized design copy is checked against Git blob 275facdc59df2a49cc18f29d27106bdd9e6cf12d. Original restore is preview-only. Browser storage is local. S24 Ultra viewport 412 × 915 CSS px is approximate. GitHub Pages: main / root. No new runtime dependency.
