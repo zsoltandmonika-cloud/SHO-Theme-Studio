@@ -1,0 +1,250 @@
+/* SHO responsive layout contract V1. Opt-in by scope; no global overrides.
+   <=600 CSS px: original mobile CSS remains the sole authority.
+   Tablet/desktop: flow-based shell with fixed dock and intrinsic rows. */
+@media (min-width:601px){
+ .sho-responsive-household{
+  --sho-shell-max:1199px;
+  --sho-gutter:clamp(16px,2.4vw,32px);
+  --sho-card-gap:clamp(14px,1.6vw,22px);
+  --sho-dock-height:72px;
+ }
+ .sho-responsive-household .shell{
+  width:min(100%,var(--sho-shell-max));margin-inline:auto;
+  min-height:100dvh;height:auto;max-height:none;overflow:visible;
+  padding-bottom:calc(var(--sho-dock-height) + 32px + env(safe-area-inset-bottom,0px));
+ }
+ .sho-responsive-household .top{height:auto;min-height:72px;padding:12px var(--sho-gutter);gap:clamp(12px,2vw,24px)}
+ .sho-responsive-household .top .title b{font-size:clamp(22px,3vw,29px)}
+ .sho-responsive-household .hero{height:clamp(240px,30vw,340px);flex:none}
+ .sho-responsive-household .hero-text{max-width:65%;padding:clamp(32px,5vw,65px) var(--sho-gutter) 26px}
+ .sho-responsive-household .hero h1{font-size:clamp(42px,5vw,66px)}
+ .sho-responsive-household .hero p{font-size:clamp(16px,1.8vw,22px);max-width:100%}
+ .sho-responsive-household .content{display:block;flex:0 0 auto;overflow:visible;padding:var(--sho-gutter)}
+ .sho-responsive-household .tiles{height:auto;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(166px,auto);gap:var(--sho-card-gap)}
+ .sho-responsive-household .tile{height:auto;min-height:clamp(166px,20vw,230px);padding:clamp(16px,2vw,27px);gap:16px}
+ .sho-responsive-household .tile-top{gap:clamp(10px,1.5vw,18px)}
+ .sho-responsive-household .tile .icon{width:clamp(44px,6vw,72px);height:clamp(44px,6vw,72px);border-radius:16px}
+ .sho-responsive-household .tile .icon svg{width:clamp(28px,4vw,48px);height:clamp(28px,4vw,48px)}
+ .sho-responsive-household .tile strong{font-size:clamp(20px,2.5vw,30px)}
+ .sho-responsive-household .tile .description{font-size:clamp(13px,1.5vw,18px);max-width:calc(100% - 34px)}
+ .sho-responsive-household .tile .go{width:40px;height:40px;font-size:33px}
+ .sho-responsive-household .dock{width:min(calc(100% - 24px),650px);height:var(--sho-dock-height);min-height:var(--sho-dock-height);bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+ .sho-responsive-household .dock svg{width:28px;height:28px}
+ .sho-responsive-household .dock small{font-size:12px}
+}
+@media(min-width:1050px){
+ .sho-responsive-household .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sho-responsive-household .tile{min-height:210px}
+ .sho-responsive-household .tile strong{font-size:clamp(20px,2vw,26px)}
+ .sho-responsive-household .tile-top{flex-wrap:wrap}
+}
+
+/* Wave 1: independent opt-in scopes. Preserve every mobile rule <=600px. */
+@media(min-width:601px){
+ body[data-lp-module="travel"] .st-shell{width:min(100%,1199px);height:auto;min-height:100dvh;overflow:visible;padding:clamp(12px,2vw,24px) clamp(12px,2vw,24px) calc(100px + env(safe-area-inset-bottom,0px));gap:16px}
+ body[data-lp-module="travel"] .st-hero{aspect-ratio:auto;height:clamp(260px,48vw,420px)}
+ body[data-lp-module="travel"] .st-hero-image{object-fit:contain}
+ body[data-lp-module="travel"] .st-world{min-height:64px;grid-template-columns:repeat(4,minmax(0,1fr)) 54px}
+ body[data-lp-module="travel"] .st-city{font-size:13px}
+ body[data-lp-module="travel"] .st-time{font-size:19px}
+ body[data-lp-module="travel"] .st-grid{flex:none;grid-template-rows:none;grid-auto-rows:minmax(108px,auto);height:auto;gap:12px;padding:14px;border-radius:20px}
+ body[data-lp-module="travel"] .st-tile{min-height:108px;padding:12px 8px;gap:8px}
+ body[data-lp-module="travel"] .st-tile-orb{width:48px;height:48px}
+ body[data-lp-module="travel"] .st-tile-orb svg{width:28px;height:28px}
+ body[data-lp-module="travel"] .st-tile strong{font-size:16px}
+ body[data-lp-module="travel"] .st-tile small{font-size:12px}
+ body[data-lp-module="travel"] .st-nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),650px);margin:0;min-height:70px;z-index:15;border-radius:19px}
+ body.sho-responsive-finance main{width:min(100%,1199px);max-width:1199px;padding:clamp(16px,2.4vw,32px);gap:16px}
+ body.sho-responsive-finance .head h1{font-size:clamp(29px,3vw,40px)}
+ body.sho-responsive-finance .glass{padding:16px;min-width:0}
+ body.sho-responsive-finance .assistant-fold{padding:0}
+ body.sho-responsive-finance .assistant-fold>summary{padding:12px 16px}
+ body.sho-responsive-finance .assistant-body{padding:0 16px 16px;gap:12px}
+ body.sho-responsive-finance .grid .module{min-height:92px;padding:14px}
+ body.sho-responsive-finance .grid .module b{font-size:17px}
+ body.sho-responsive-finance .module small{font-size:13px}
+ body.sho-responsive-finance .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1050px){
+ body[data-lp-module="travel"] .st-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;align-content:start;align-items:start}
+ body[data-lp-module="travel"] .st-hero{grid-column:1;grid-row:1/3;height:auto;aspect-ratio:1402/1122}
+ body[data-lp-module="travel"] .st-world{grid-column:2;grid-row:1}
+ body[data-lp-module="travel"] .st-grid{grid-column:2;grid-row:2}
+ body.sho-responsive-finance main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start}
+ body.sho-responsive-finance main>header,body.sho-responsive-finance main>.assistant-fold,body.sho-responsive-finance main>.foot{grid-column:1/-1}
+ body.sho-responsive-finance .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Wave 2: preserve Entertainment image hotspots through 650px.
+   Shopping and Sport opt in only above 600px. */
+@media(min-width:651px){
+ body[data-lp-module="entertainment"] .wrap{max-width:1199px;padding-bottom:100px}
+ body[data-lp-module="entertainment"] .mc-feature,
+ body[data-lp-module="entertainment"] .bs-entertainment-feature,
+ body[data-lp-module="entertainment"] .sh9-program-feature{min-width:0}
+ body[data-lp-module="entertainment"] nav.sh9-golden-fallback-v924{width:min(calc(100% - 24px),650px)!important}
+}
+@media(min-width:601px){
+ body[data-lp-module="shopping"] .app{width:min(100%,1199px);max-width:1199px}
+ body[data-lp-module="shopping"] .hero .hero-image{max-height:350px!important;object-fit:contain!important}
+ body[data-lp-module="shopping"][data-lp-v2="on"] #categoryGrid.categories{gap:12px!important;padding:0 16px 16px!important}
+ body[data-lp-module="shopping"] .bottomnav{width:min(calc(100% - 24px),650px)}
+ body[data-lp-module="shopping"] .gs-ref-shortcuts{padding-inline:16px!important}
+ body[data-lp-module="shopping"] .gs-ref-store-overview{margin-inline:16px!important}
+ body[data-lp-module="sport"] .sport-shell{width:min(100%,1199px);max-width:1199px;padding:12px 16px calc(88px + env(safe-area-inset-bottom,0px));gap:16px}
+ body[data-lp-module="sport"] .sport-hero{max-width:840px;margin-inline:auto}
+ body[data-lp-module="sport"] .sport-hero-art{max-height:420px;object-fit:contain}
+ body[data-lp-module="sport"] .sport-frame{height:max(520px,calc(100dvh - 100px))}
+ body[data-lp-module="sport"] .sport-menu > :is(button,a){font-size:clamp(11px,1.3vw,15px);padding:8px 10px;min-height:44px}
+ body[data-lp-module="sport"] nav.sh9-golden-fallback-v924{width:min(calc(100% - 24px),650px)!important}
+}
+@media(min-width:1050px){
+ body[data-lp-module="entertainment"] .wrap{display:grid;width:min(100%,1199px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+ body[data-lp-module="entertainment"] .wrap>:is(section,footer){grid-column:1/-1;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+ body[data-lp-module="entertainment"] .wrap .row{min-width:0;width:100%;max-width:100%}
+ body[data-lp-module="entertainment"] .wrap .carousel{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+ body[data-lp-module="entertainment"] .wrap>.mc-feature,
+ body[data-lp-module="entertainment"] .wrap>.bs-entertainment-feature{grid-column:auto;width:100%;margin:0!important;left:auto;transform:none}
+ body[data-lp-module="entertainment"] .wrap>.sh9-program-feature{max-width:850px;justify-self:center}
+ body[data-lp-module="entertainment"] .wrap>.bs-entertainment-feature .books-promo.books-promo--immersive{min-height:0;height:auto;aspect-ratio:1.62}
+ body[data-lp-module="shopping"][data-lp-v2="on"] #categoryGrid.categories{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+
+/* Wave 3: launcher surfaces only; no private-document viewers, forms,
+   authentication state, notes content, or runtime behavior changes. */
+@media(min-width:601px){
+ body[data-lp-module="launcher"] .shell{width:min(100%,1199px);height:auto;max-height:none;min-height:100dvh;overflow:visible;padding:12px 16px calc(88px + env(safe-area-inset-bottom,0px));gap:12px}
+ body[data-lp-module="launcher"] .head{height:clamp(240px,36vw,340px)}
+ body[data-lp-module="launcher"] .info{min-height:88px;flex:0 0 auto}
+ body[data-lp-module="launcher"] .module-board{flex:none;min-height:0;overflow:visible;padding:12px}
+ body[data-lp-module="launcher"] .module-grid{gap:12px}
+ body[data-lp-module="launcher"] .module-grid .tile{height:auto;min-height:110px;padding:12px 6px}
+ body[data-lp-module="launcher"] .module-grid .tile b{font-size:15px}
+ body[data-lp-module="launcher"] .module-grid .tile .sym{width:48px;height:48px}
+ body[data-lp-module="launcher"] .shell>nav.nav[data-sh9-golden-bottom-nav="on"]{width:min(calc(100% - 24px),650px);max-width:650px}
+ body[data-lp-module="wallet"] .sv-shell{width:min(100%,1199px);max-width:1199px;padding:12px 16px calc(90px + env(safe-area-inset-bottom,0px))}
+ body[data-lp-module="wallet"] .sv-hero{max-width:740px;margin-inline:auto}
+ body[data-lp-module="wallet"] nav.sv-bottom[data-sh9-golden-bottom-nav="on"]{width:min(calc(100% - 24px),650px);max-width:650px}
+ body[data-lp-module="wallet"] .sv-categories{gap:10px}
+ body[data-lp-module="family"] .fh-shell{width:min(100%,1199px);max-width:1199px;padding:12px 16px calc(100px + env(safe-area-inset-bottom,0px))}
+ body[data-lp-module="family"] .fh-hero{max-width:740px;margin-inline:auto}
+ body[data-lp-module="family"] .fh-shell>.fh-standard-nav{width:min(calc(100% - 24px),650px);max-width:650px}
+ html.sho-responsive-notes main,html.sho-responsive-notes footer{width:min(100%,1000px);max-width:1000px}
+ html.sho-responsive-notes main{padding:18px 24px 12px}
+ html.sho-responsive-notes #books{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ html.sho-responsive-notes #edit{max-width:900px;margin-inline:auto}
+ html.sho-responsive-home main{width:min(100%,1199px);max-width:1199px;padding:28px 24px}
+}
+@media(min-width:1050px){
+ body[data-lp-module="launcher"] .module-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ body[data-lp-module="launcher"] .module-grid .tile.wallet{grid-column:span 6}
+ body[data-lp-module="wallet"] .sv-categories{grid-template-columns:repeat(8,minmax(0,1fr))}
+ html.sho-responsive-notes #books{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Wave 4: regular Family Guard only. Shared transit view and fullscreen,
+   keyboard overlays, live status and navigation retain existing rules. */
+@media(min-width:601px){
+ :root:not([data-sh9-transit="on"]) body .shell[data-hh-skin="lena-premium"]:has(>main>#hhTransitPanel){
+  box-sizing:border-box;width:min(100%,1000px)!important;max-width:1000px!important;
+  padding-inline:clamp(12px,2vw,24px)!important;
+ }
+ :root:not([data-sh9-transit="on"]) body .shell[data-hh-skin="lena-premium"]>main>.guardian-hero{
+  max-width:740px!important;margin-inline:auto!important;
+ }
+}
+
+
+/* Unified Responsive V2 — explicit registry, automatic wide viewport activation.
+   Keep the existing V1 scopes intact; this layer never applies at <=600px.
+   No universal selectors, app runtime, control visibility, or data logic changes. */
+@media (min-width:601px){
+ html[data-sho-responsive-v2]{
+  --sho-v2-shell:1199px;
+  --sho-v2-content:840px;
+  --sho-v2-gutter:clamp(16px,2.4vw,32px);
+  --sho-v2-gap:clamp(14px,1.6vw,22px);
+ }
+ html[data-sho-responsive-v2="list"] body>.shell,
+ html[data-sho-responsive-v2="basket"] body>main,
+ html[data-sho-responsive-v2="stores"] body>main,
+ html[data-sho-responsive-v2="capital"] body>main,
+ html[data-sho-responsive-v2="notifications"] .nc-shell,
+ html[data-sho-responsive-v2="rail"] body>#app,
+ html[data-sho-responsive-v2="bus"] body>#app{
+  width:min(100%,var(--sho-v2-shell))!important;
+  max-width:var(--sho-v2-shell)!important;
+  margin-inline:auto;
+  padding-inline:var(--sho-v2-gutter);
+  box-sizing:border-box;
+ }
+ html[data-sho-responsive-v2="list"] .shell>.glass,
+ html[data-sho-responsive-v2="basket"] main>.panel,
+ html[data-sho-responsive-v2="stores"] main>.panel,
+ html[data-sho-responsive-v2="capital"] main>.glass,
+ html[data-sho-responsive-v2="rail"] #app>.glass,
+ html[data-sho-responsive-v2="bus"] #app>.glass{
+  min-inline-size:0;
+ }
+ html[data-sho-responsive-v2="list"] .shell>.header{gap:var(--sho-v2-gap)}
+ html[data-sho-responsive-v2="list"] .shell>.smart-switch-tabs{gap:var(--sho-v2-gap)}
+ html[data-sho-responsive-v2="list"] .shell>.bottom,
+ html[data-sho-responsive-v2="notifications"] .nc-shell>.nav{
+  width:min(calc(100% - 24px),650px)!important;
+  max-width:650px!important;
+ }
+ html[data-sho-responsive-v2="stores"] main .cat-list{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:var(--sho-v2-gap);
+ }
+ html[data-sho-responsive-v2="capital"] main{gap:var(--sho-v2-gap)}
+ html[data-sho-responsive-v2="capital"] main>.stats{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));
+  gap:var(--sho-v2-gap);
+ }
+ html[data-sho-responsive-v2="notifications"] .nc-content{
+  max-width:var(--sho-v2-content);margin-inline:auto;
+ }
+ html:is([data-sho-responsive-v2="rail"],[data-sho-responsive-v2="bus"]) #app>.hero{
+  width:100%;max-width:740px;margin-inline:auto;aspect-ratio:1672/941;height:auto;
+ }
+ html:is([data-sho-responsive-v2="rail"],[data-sho-responsive-v2="bus"]) #app>.hero .hero-img{
+  width:100%;height:auto;object-fit:contain;
+ }
+ html:is([data-sho-responsive-v2="rail"],[data-sho-responsive-v2="bus"]) #app>.quick{
+  max-width:var(--sho-v2-content);margin-inline:auto;
+ }
+ /* HealthHub: reuse approved Home pilot; widen only the active Health page
+    and the existing subpage shell. Clinical content and controls stay untouched. */
+ html[data-hh-health-glass="on"]:has(#health.on) .app,
+ html[data-hh-system-glass="on"]:has(#healthSection.page.on) .app{
+  width:min(100%,840px)!important;max-width:840px!important;
+ }
+ html[data-hh-health-glass="on"] #health.on #heroH{
+  max-width:740px!important;margin-inline:auto!important;
+ }
+ html[data-hh-health-glass="on"] #health.on>.surface{
+  box-sizing:border-box;width:100%;max-width:840px;
+  padding-inline:clamp(12px,2.4vw,24px)!important;
+ }
+ html[data-hh-health-glass="on"] #health.on .quick{
+  gap:12px!important;
+ }
+ html[data-hh-system-glass="on"] #healthSection.page.on .healthSubHero{
+  max-width:740px;margin-inline:auto;
+ }
+ html[data-hh-system-glass="on"] #healthSection.page.on .healthSubBody{
+  box-sizing:border-box;width:100%;max-width:840px;margin-inline:auto;
+ }
+}
+@media(min-width:1050px){
+ html[data-sho-responsive-v2="capital"] main{
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+ }
+ html[data-sho-responsive-v2="capital"] main>:is(header,.hero,.stats,.actions,.footer){
+  grid-column:1/-1;
+ }
+ html[data-hh-health-glass="on"] #health.on .quick{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+}

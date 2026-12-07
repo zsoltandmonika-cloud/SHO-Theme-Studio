@@ -1,0 +1,139 @@
+/* Official SH9 Start Page: discreet OTA lamp, top-right of the existing hero. */
+.hero{position:relative}
+.sh9-ota-indicator-v1043{
+ position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:9px;z-index:12;
+ min-height:44px;min-width:44px;max-width:112px;padding:8px 10px;
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ color:#ecf5ff;text-decoration:none;background:rgba(4,19,45,.73);
+ border:1px solid rgba(198,223,255,.48);border-radius:999px;
+ box-shadow:0 3px 13px rgba(0,5,17,.43),inset 0 1px 0 rgba(255,255,255,.18);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ font:850 10px/1.1 Inter,system-ui,sans-serif;touch-action:manipulation;
+}
+.sh9-ota-indicator-v1043:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sh9-ota-led-v1043{
+ flex:none;width:13px;height:13px;border-radius:50%;
+ background:#8b94a5;box-shadow:0 0 0 2px rgba(217,225,234,.23),0 0 7px rgba(165,174,192,.5);
+}
+.sh9-ota-indicator-v1043[data-state="ok"] .sh9-ota-led-v1043{
+ background:#25e3a3;box-shadow:0 0 0 2px rgba(18,171,115,.24),0 0 11px rgba(37,227,163,.85);
+}
+.sh9-ota-indicator-v1043[data-state="update"]{
+ background:rgba(40,33,37,.91);border-color:rgba(255,211,119,.84);
+}
+.sh9-ota-indicator-v1043[data-state="update"] .sh9-ota-led-v1043{
+ background:#ffc345;box-shadow:0 0 0 2px rgba(255,204,74,.32),0 0 13px #ffc344;
+ animation:sh9OtaPulseV1043 1.4s ease-in-out infinite;
+}
+/* Neutral official release, not a claim about the installed Android build. */
+.sh9-ota-indicator-v1043[data-state="release"]{border-color:rgba(107,178,254,.84);background:rgba(9,37,77,.88)}
+.sh9-ota-indicator-v1043[data-state="release"] .sh9-ota-led-v1043{background:#5fafff;box-shadow:0 0 0 2px rgba(87,159,244,.26),0 0 10px rgba(95,175,255,.72)}
+.sh9-ota-indicator-v1043[data-state="warning"]{
+ background:rgba(63,19,37,.91);border-color:rgba(255,136,150,.86);
+}
+.sh9-ota-indicator-v1043[data-state="warning"] .sh9-ota-led-v1043{
+ background:#ff5a70;box-shadow:0 0 0 2px rgba(255,87,107,.26),0 0 13px rgba(255,87,107,.8);
+}
+.sh9-ota-label-v1043:empty{display:none}
+@keyframes sh9OtaPulseV1043{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.sh9-ota-indicator-v1043 .sh9-ota-led-v1043{animation:none}}
+
+/* v1044: zero layout shift, phone-sized, readable manual failover. */
+.sh9-ota-manual-v1044[hidden],.sh9-ota-manual-v1044 a[hidden]{display:none!important}
+.sh9-ota-manual-v1044{
+ box-sizing:border-box;position:fixed;z-index:101;right:max(8px,calc((100vw - 420px)/2 + 8px));
+ top:calc(60px + env(safe-area-inset-top,0px));
+ width:min(304px,calc(100vw - 16px));max-height:min(74dvh,390px);overflow:auto;
+ padding:11px;background:linear-gradient(135deg,rgba(7,28,62,.96),rgba(40,30,72,.96));
+ border:1px solid rgba(188,218,255,.7);border-radius:16px;
+ box-shadow:0 9px 24px rgba(0,7,22,.6);color:#f3f8ff;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ font:600 12px/1.4 Inter,system-ui,sans-serif;
+}
+.sh9-ota-manual-heading-v1044{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.sh9-ota-manual-heading-v1044 strong{font-size:12px}
+.sh9-ota-manual-heading-v1044 button{min-height:44px;min-width:44px;
+ border:1px solid rgba(195,221,255,.5);border-radius:11px;color:#fff;
+ background:rgba(94,117,169,.3);font-size:23px;cursor:pointer}
+.sh9-ota-manual-v1044 p{margin:4px 0 8px;font-size:11px;line-height:1.4}
+.sh9-ota-manual-v1044 a{display:block;box-sizing:border-box;
+ min-height:44px;margin-top:6px;padding:10px;border:1px solid rgba(193,224,255,.63);
+ border-radius:11px;background:rgba(63,111,164,.55);color:#fff;
+ text-decoration:none;font-weight:800;line-height:1.3}
+.sh9-ota-manual-v1044 a:focus-visible,.sh9-ota-manual-heading-v1044 button:focus-visible{
+ outline:2px solid #c8edff;outline-offset:2px}
+.sh9-ota-manual-v1044 small{display:block;margin-top:8px;color:#ccdaf3;
+ font-size:10px;line-height:1.35}
+
+/* v1067 browser-only status panel, consistent with the original glass style. */
+.sh9-ota-owner-v1067{display:flex;flex-direction:column;gap:4px;margin:7px 0;font-weight:800;color:#eef7ff}
+.sh9-ota-owner-v1067 select,.sh9-ota-recheck-v1067{min-height:44px;width:100%;border:1px solid rgba(193,224,255,.63);border-radius:10px;background:rgba(63,111,164,.55);color:#fff;padding:8px;font:750 12px/1.3 system-ui}
+.sh9-ota-owner-v1067 option{color:#132746;background:#f2f7ff}
+.sh9-ota-recheck-v1067{margin:4px 0 6px;cursor:pointer}
+.sh9-ota-recheck-v1067:disabled{opacity:.6;cursor:progress}
+.sh9-ota-recheck-v1067:focus-visible,.sh9-ota-owner-v1067 select:focus-visible{outline:2px solid #c8edff;outline-offset:2px}
+.sh9-ota-manual-v1044 #sh9OtaConnectVaultV1067[hidden]{display:none!important}
+
+/* v920 · SH9 start Hero OTA button: smaller visible capsule (34px),
+   moved all the way up/right (1px visible inset). Preserve a full 44×44px
+   click target, verified status colors and the amber update animation. */
+.hero > #sh9OtaIndicatorV1043.sh9-ota-indicator-v1043{
+ box-sizing:border-box;
+ top:calc(-4px + env(safe-area-inset-top,0px));
+ right:-4px;
+ width:44px;min-width:44px;max-width:110px;
+ height:44px;min-height:44px;max-height:44px;
+ padding:0 7px;margin:0;gap:3px;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ isolation:isolate;z-index:15;
+}
+.hero > #sh9OtaIndicatorV1043::before{
+ content:"";position:absolute;inset:5px;z-index:-1;
+ border:1px solid rgba(198,223,255,.48);
+ border-radius:999px;background:rgba(4,19,45,.91);
+ box-shadow:0 3px 12px rgba(0,5,17,.43),inset 0 1px 0 rgba(255,255,255,.18);
+ pointer-events:none;
+}
+.hero > #sh9OtaIndicatorV1043 .sh9-ota-led-v1043{
+ width:10px;height:10px;
+}
+.hero > #sh9OtaIndicatorV1043[data-state="update"]{
+ width:105px;min-width:105px;padding-inline:10px;gap:5px;
+}
+.hero > #sh9OtaIndicatorV1043[data-state="update"]::before{
+ background:rgba(40,33,37,.95);border-color:rgba(255,211,119,.84);
+}
+.hero > #sh9OtaIndicatorV1043[data-state="release"]{
+ width:61px;min-width:61px;padding-inline:8px;
+}
+.hero > #sh9OtaIndicatorV1043[data-state="release"]::before{
+ background:rgba(9,37,77,.96);border-color:rgba(107,178,254,.84);
+}
+.hero > #sh9OtaIndicatorV1043[data-state="warning"]::before{
+ background:rgba(63,19,37,.96);border-color:rgba(255,136,150,.86);
+}
+
+/* OTA modal layer hotfix 2026-11-21.
+   The dialog lives directly under <body>, outside .head's overflow:hidden /
+   isolation:isolate stacking context. Keep it above nav and module tiles.
+   Dim background and hide the TV shortcut until the dialog is closed. */
+body > #sh9OtaManualV1044.sh9-ota-manual-v1044:not([hidden]){
+ position:fixed;
+ z-index:1001;
+}
+body:has(> #sh9OtaManualV1044:not([hidden]))::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:rgba(2,8,21,.64);
+ -webkit-backdrop-filter:blur(3px);
+ backdrop-filter:blur(3px);
+ pointer-events:auto;
+}
+body:has(> #sh9OtaManualV1044:not([hidden])) #shoTvShortcutV1{
+ display:none!important;
+}

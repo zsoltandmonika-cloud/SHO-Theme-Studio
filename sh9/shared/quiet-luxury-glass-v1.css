@@ -1,0 +1,49 @@
+/* Generated palette from quiet-luxury-tokens-v1.json; opt-in only. */
+html[data-sho-quiet-luxury="on"]{
+ --ql-bg:#111720;--ql-surface:#303A47;--ql-primary:#C4CDD8;--ql-highlight:#EEF2F6;--ql-edge:#AEBAC8;--ql-glow:#D7E4F2;--ql-text:#F4F7FA;--ql-muted:#B9C4D0;
+ --ql-success:#70D99A;--ql-warning:#F4C76A;--ql-danger:#F16C78;
+ --ql-glass:linear-gradient(145deg,color-mix(in srgb,var(--ql-highlight) 23%,transparent),color-mix(in srgb,var(--ql-surface) 85%,transparent) 35%,color-mix(in srgb,var(--ql-bg) 92%,transparent) 83%,color-mix(in srgb,var(--ql-primary) 24%,transparent));
+ --ql-shadow:inset 0 1px 2px #ffffff65,inset 0 -2px 6px #0008,0 5px 14px #0006,0 0 9px color-mix(in srgb,var(--ql-glow) 18%,transparent);
+ --sh9-global-bottom-accent:var(--ql-primary);
+}
+html[data-sho-quiet-luxury="on"]:is([data-guardian-profile="m"],[data-sh9-golden-profile="m"]){
+ --ql-bg:#191417;--ql-surface:#39282B;--ql-primary:#D4A195;--ql-highlight:#F4D6CB;--ql-edge:#C99B89;--ql-glow:#E8B4A0;--ql-text:#FFF5F0;--ql-muted:#D8B8AD;
+ --sh9-global-bottom-accent:var(--ql-primary);
+}
+html[data-sho-quiet-luxury="on"] nav[data-sh9-golden-bottom-nav="on"]{
+ background:var(--ql-glass)!important;border:1px solid var(--ql-edge)!important;border-radius:20px!important;
+ box-shadow:var(--ql-shadow)!important;backdrop-filter:blur(18px) saturate(1.15)!important;
+}
+html[data-sho-quiet-luxury="on"] nav[data-sh9-golden-bottom-nav="on"] > :not([data-sho-smart-connect="1"]):not([data-sho-notify-attention="on"]){color:var(--ql-primary)!important}
+html[data-sho-quiet-luxury="on"] nav[data-sh9-golden-bottom-nav="on"] > [data-sho-smart-connect="1"]{color:#66e9a4!important}
+
+html[data-sho-quiet-luxury="on"] nav[data-sh9-golden-bottom-nav="on"] .sho-sc-taskbar-icon{display:block!important;width:30px!important;height:30px!important;flex:0 0 30px!important;stroke:#66e9a4!important;fill:none!important;margin:0 auto!important}
+html[data-sho-quiet-luxury="on"] nav[data-sh9-golden-bottom-nav="on"] > [data-sho-smart-connect="1"] > span{color:#66e9a4!important;font-weight:750!important}
+html[data-sho-quiet-luxury="on"][data-ql-family-ready="on"] #qlGuardianBack{position:absolute;z-index:25;left:8px;top:8px;min-width:36px;min-height:36px;border:1px solid var(--ql-edge);border-radius:12px;background:var(--ql-glass);color:var(--ql-highlight);font:700 22px/1 system-ui;box-shadow:var(--ql-shadow)}
+
+/* Wave assets and launcher skin. Retain the approved native hero/logo and semantic icons. */
+html[data-sho-quiet-luxury="on"]{--ql-wave:url("./quiet-luxury-wave-z-v1.svg")}
+html[data-sho-quiet-luxury="on"]:is([data-guardian-profile="m"],[data-sh9-golden-profile="m"],[data-lpv-owner="m"]){--ql-wave:url("./quiet-luxury-wave-m-v1.svg")}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]{
+ --lpv-accent:var(--ql-primary);--lpv-border:var(--ql-edge);--lpv-glow:color-mix(in srgb,var(--ql-glow) 23%,transparent);
+ --lpv-wave:var(--ql-wave);--lpv-surface:var(--ql-glass);--lpv-panel:var(--ql-glass);--lpv-ink:var(--ql-text);
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] .shell{
+ background:var(--ql-bg) var(--ql-wave) center/cover no-repeat!important;
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] .head{
+ border-color:var(--ql-edge)!important;box-shadow:var(--ql-shadow)!important;
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] :is(.head .sho-unified-dock,.info,.module-grid .tile,.module-grid .tile.wallet,.shell>nav.nav[data-sh9-golden-bottom-nav="on"]){
+ background:var(--ql-glass)!important;border:1px solid var(--ql-edge)!important;box-shadow:var(--ql-shadow)!important;
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] .module-board{
+ background:var(--ql-bg) var(--ql-wave) center/cover no-repeat!important;border-color:var(--ql-edge)!important;
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] .module-grid .tile .sym{
+ background:var(--ql-glass)!important;border-color:var(--ql-edge)!important;box-shadow:var(--ql-shadow)!important;color:var(--ql-primary);
+}
+html[data-sho-quiet-luxury="on"] body[data-lp-module="launcher"] .head .sho-unified-dock{--sho-dock-color:var(--ql-primary)}
+html[data-sho-quiet-luxury="on"][data-ql-family-ready="on"] body .shell .guardian-hero{
+ background:var(--ql-bg) var(--ql-wave) center/cover no-repeat!important;
+}
