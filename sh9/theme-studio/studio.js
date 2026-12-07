@@ -25,8 +25,9 @@ for(const n of doc.querySelectorAll("*"))for(const at of [...n.attributes])if(/^
 for(const n of doc.querySelectorAll("[src],[href]"))for(const attr of ["src","href"]){const v=n.getAttribute(attr);if(!v)continue;const u=new URL(v,source);if(u.origin!==origin&&u.protocol!=="data:")n.removeAttribute(attr);else if(u.origin===origin&&v.startsWith("/berlet-app/"))n.setAttribute(attr,new URL("../../"+v.slice("/berlet-app/".length),location.href).href)}
 const base=doc.createElement("base");base.href=source.href;doc.head.prepend(base);
 const csp=doc.createElement("meta");csp.httpEquiv="Content-Security-Policy";csp.content="default-src 'none'; script-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; style-src 'unsafe-inline' "+origin+"; img-src "+origin+" data:; font-src "+origin+" data:; base-uri "+origin;doc.head.prepend(csp);
-const root=doc.documentElement;delete root.dataset.shoQuietLuxury;root.dataset.sh9GoldenProfile=el("profile").value;root.dataset.lpvOwner=el("profile").value;
+const root=doc.documentElement;const profileName=doc.getElementById("shoDockProfileName");if(profileName)profileName.textContent=el("profile").value==="m"?"Mónika":"Zsolt";delete root.dataset.shoQuietLuxury;root.dataset.sh9GoldenProfile=el("profile").value;root.dataset.lpvOwner=el("profile").value;
 if(p.id!=="original"){root.dataset.shoQuietLuxury="on";for(const f of api.fields)root.style.setProperty("--ql-"+cssKeys[f],p.profiles[el("profile").value][f]);const e=p.profiles[el("profile").value].effects;if(e){const g=e.glow, opacity=100-e.glass;root.style.setProperty("--ql-glass","linear-gradient(145deg,color-mix(in srgb,var(--ql-highlight) "+Math.round(opacity*.4)+"%,transparent),color-mix(in srgb,var(--ql-surface) "+opacity+"%,transparent) 35%,color-mix(in srgb,var(--ql-bg) "+opacity+"%,transparent) 83%,color-mix(in srgb,var(--ql-primary) "+Math.round(opacity*.4)+"%,transparent))");root.style.setProperty("--ql-shadow","inset 0 1px 2px #ffffff65,inset 0 -2px 6px #0008,0 5px 14px #0006,0 0 "+Math.round(g*.4)+"px color-mix(in srgb,var(--ql-glow) "+g+"%,transparent)")};}
+if(p.id!=="original"&&el("profile").value==="m"){const skin=doc.createElement("link");skin.rel="stylesheet";skin.href=new URL("rose-gold-main-v1.css",location.href).href;doc.head.append(skin);root.dataset.roseGoldMain="v1"}
 const safe=doc.createElement("style");safe.textContent="body{pointer-events:none!important}";doc.head.append(safe);
 frame.onload=()=>{if(serial!==request)return;renderedOriginal=p.id==="original"&&state.getActive().id==="original";refresh();msg("Statikus preview betöltve: "+p.name)};frame.srcdoc="<!doctype html>"+root.outerHTML;
 }catch(e){msg("Preview hiba: "+e.message);refresh()}}
@@ -44,6 +45,7 @@ el("exportOriginal").onclick=()=>action(()=>{const s=state.read();if(!s.baseline
 el("exportDraft").onclick=()=>exportJSON("sho-quiet-luxury-draft.json",draft);
 el("profile").onchange=()=>{renderColors();renderEffects();publishLive();preview()};el("size").onchange=()=>{publishLive();refresh()};
 for(const k of ["glow","glass"])el(k).oninput=()=>{effects()[k]=Number(el(k).value);el(k+"Value").textContent=el(k).value+"%";live()};
+el("roseV1").onclick=()=>{draft.profiles.m=clone(api.candidate.profiles.m);el("profile").value="m";renderColors();renderEffects();mode="draft";publishLive();preview();};
 el("liveDraft").onclick=()=>{mode="draft";publishLive();preview()};
 el("showOriginal").onclick=()=>{mode="original";publishLive();preview()};
 el("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el("previewPanel").requestFullscreen()}catch(e){msg("Fullscreen unavailable: "+e.message)}};

@@ -1,0 +1,47 @@
+/* Rose Gold v1, launcher only. Original and Platinum Silver unaffected. */
+html[data-rose-gold-main="v1"] {
+ --accent:var(--ql-primary);--accentSoft:color-mix(in srgb,var(--ql-primary) 22%,transparent);
+ --border:var(--ql-edge);--ink:var(--ql-text);--muted:var(--ql-muted);
+ --lpv-accent:var(--ql-primary);--sh9-global-bottom-accent:var(--ql-primary);
+ background:var(--ql-bg)!important;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"]{
+ background:var(--ql-bg)!important;color:var(--ql-text)!important;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"]>.shell{
+ background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--ql-glow) 12%,transparent),transparent 46%),var(--ql-bg)!important;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"]>.shell>.head.hero{
+ background:radial-gradient(ellipse at 76% 10%,color-mix(in srgb,var(--ql-glow) 32%,transparent),transparent 52%),radial-gradient(ellipse at 4% 92%,color-mix(in srgb,var(--ql-primary) 20%,transparent),transparent 50%),linear-gradient(140deg,var(--ql-bg),var(--ql-surface) 51%,var(--ql-bg))!important;
+ border-color:var(--ql-edge)!important;
+}
+html[data-rose-gold-main="v1"] .head.hero::before{
+ display:block!important;content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 88% -38%,transparent 0 34px,color-mix(in srgb,var(--ql-highlight) 12%,transparent) 35px,transparent 37px 60px),linear-gradient(0deg,var(--ql-bg),transparent 45%)!important;
+ opacity:.7;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"]>.shell>.head.hero>.brand{
+ display:flex!important;gap:3px!important;z-index:2;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"] .brand .infinity{
+ display:block!important;background:none!important;font:400 clamp(36px,7dvh,62px)/.8 Georgia,serif!important;width:auto!important;height:auto!important;flex:0 0 auto!important;color:var(--ql-primary)!important;filter:none!important;text-shadow:0 0 16px color-mix(in srgb,var(--ql-glow) 42%,transparent);
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"] .brand strong{
+ color:var(--ql-highlight)!important;font-size:clamp(28px,5.4dvh,48px)!important;letter-spacing:.04em!important;line-height:1!important;text-shadow:0 2px 6px #0008;
+}
+html[data-rose-gold-main="v1"] .brand small{letter-spacing:.08em!important}
+html[data-rose-gold-main="v1"] .brand em{letter-spacing:.10em!important}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"] .module-board{
+ background:linear-gradient(155deg,color-mix(in srgb,var(--ql-surface) 54%,var(--ql-bg)),var(--ql-bg))!important;
+ scrollbar-color:var(--ql-edge) transparent;
+}
+html[data-rose-gold-main="v1"] body[data-lp-module="launcher"] :is(.info,.tile,.head .sho-unified-dock,.shell>nav.nav){
+ color:var(--ql-text)!important;border-color:color-mix(in srgb,var(--ql-edge) 80%,transparent)!important;
+}
+html[data-rose-gold-main="v1"] :is(.info b,.info small,.sho-dock-title,.tile small){color:var(--ql-muted)!important}
+html[data-rose-gold-main="v1"] :is(.info strong,.tile .sym svg){color:var(--ql-primary)!important;stroke:var(--ql-primary)!important}
+html[data-rose-gold-main="v1"] .tile b{color:var(--ql-text)!important}
+html[data-rose-gold-main="v1"] .head .sho-dock-cell+.sho-dock-cell:before{background:color-mix(in srgb,var(--ql-edge) 38%,transparent)!important}
+html[data-rose-gold-main="v1"] .info>button+button,html[data-rose-gold-main="v1"] .info>button+a{border-color:color-mix(in srgb,var(--ql-edge) 38%,transparent)!important}
+html[data-rose-gold-main="v1"] nav.nav button:not([data-sho-smart-connect="1"]){color:var(--ql-primary)!important}
+html[data-rose-gold-main="v1"] nav.nav button[data-sho-smart-connect="1"]{color:#66e9a4!important}

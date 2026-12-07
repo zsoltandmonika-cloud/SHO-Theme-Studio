@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "launcher-only",
+  "status": "visual approval pending",
+  "hero": "CSS artwork, not final approved image",
+  "palette": {
+    "name": "Rose Gold",
+    "background": "#191219",
+    "surface": "#362631",
+    "primary": "#D9A2B5",
+    "highlight": "#F9DEE7",
+    "edge": "#BA8296",
+    "glow": "#E5A7BE",
+    "text": "#FFF4F8",
+    "muted": "#D8BAC7",
+    "effects": {
+      "glow": 32,
+      "glass": 26
+    }
+  }
+}
