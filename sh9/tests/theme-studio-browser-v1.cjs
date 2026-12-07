@@ -97,6 +97,11 @@ const server=http.createServer((req,res)=>{try{
  await phone.waitForFunction(()=>document.querySelector('#status').textContent.includes('Original Standard'));
  check('mobile Original removes theme',await pf.locator('html').getAttribute('data-sho-quiet-luxury')===null);
  check('Original has no Rose Gold layer',await pf.locator('html').getAttribute('data-rose-gold-main')===null);
+ await phone.goto(url+'?skin=rose-gold-v1');
+ await phone.waitForFunction(()=>document.querySelector('#status').textContent.includes('Quiet Luxury Draft'));
+ check('direct Rose Gold URL overrides persisted original for display',await pf.locator('html').getAttribute('data-rose-gold-main')==='v1');
+ check('direct Rose Gold URL loads v1 palette',await pf.locator('html').evaluate(n=>getComputedStyle(n).getPropertyValue('--ql-primary').trim())==='#D9A2B5');
+ check('direct Rose Gold URL does not overwrite persisted original',await phone.evaluate(()=>JSON.parse(localStorage.getItem('sho-theme-studio-live-draft-v1')).mode)==='original');
  await phone.locator('#mobileEscape').tap();await phone.waitForURL('**/original-safe.html');
  check('mobile emergency escape',await phone.locator('iframe[sandbox]').count()===1);
  await mobile.close();
