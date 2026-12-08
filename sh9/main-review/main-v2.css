@@ -108,3 +108,17 @@ html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="lau
 html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button:not([data-sho-smart-connect])>svg{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;flex:0 0 26px!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none!important}
 html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button#admin>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px!important}
 html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button#admin{grid-column:5!important;justify-self:stretch!important}
+
+
+/* V8: use the actual approved-style SHO photographic crops, not the generic Wave as the Hero.
+   Both source images are 901x373. Preserve the native brand DOM and OTA control;
+   do not display the illustrative green status as a live signal. */
+html[data-main-review="v2"][data-sho-quiet-luxury="on"][data-sh9-golden-profile="m"]{--sho-photo-hero:url("./assets/sho-hero-rose-gold-reference.webp")}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"][data-sh9-golden-profile="z"]{--sho-photo-hero:url("./assets/sho-hero-silver-reference.webp")}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.head.hero::before{position:absolute!important;inset:0 0 61px!important;background:var(--sho-photo-hero) center top/contain no-repeat!important;opacity:1!important;z-index:1!important;pointer-events:none!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.head.hero>.brand{opacity:0!important;pointer-events:none!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.head.hero>#sh9OtaIndicatorV1043.sh9-ota-indicator-v1043{top:6px!important;right:1px!important;min-width:44px!important;min-height:44px!important;background:var(--ql-bg)!important;border-color:var(--ql-edge)!important;z-index:12!important}
+@media(max-width:600px) and (orientation:portrait){
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]{--ql-hero-h:clamp(170px,calc(41.4vw + 59px),290px);--ql-home-row:clamp(45px,calc((100dvh - var(--ql-hero-h) - var(--sho-info-h) - 142px - env(safe-area-inset-bottom,0px))/4),120px)}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.head.hero{height:var(--ql-hero-h)!important}
+}

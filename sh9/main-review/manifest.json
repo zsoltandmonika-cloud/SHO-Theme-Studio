@@ -30,6 +30,20 @@
   ],
   "escape": "../theme-studio/original-safe.html",
   "productionChanged": false,
-  "hero": "existing Wave and canonical SHO monogram; photographic hero not implemented",
-  "visualApproval": "pending"
+  "hero": "Photographic SHO Main Page crops, both profiles, original reference bytes; Silver crop has left orchid, computer variant not yet supplied for SHO",
+  "visualApproval": "pending",
+  "heroAssets": {
+    "m": {
+      "path": "assets/sho-hero-rose-gold-reference.webp",
+      "sha": "b76ffa76e6edd081a61283df14f2efe0d1c276d3",
+      "bytes": 90918
+    },
+    "z": {
+      "path": "assets/sho-hero-silver-reference.webp",
+      "sha": "3e34a4548572531ace5f6fba4edb9452c1b1b905",
+      "bytes": 86814
+    }
+  },
+  "previewRevision": 8,
+  "backoutCommit": "f179b03f53b9e2f7fd2043caa663d84f4cfcfc7e"
 }
