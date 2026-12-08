@@ -1,0 +1,35 @@
+{
+  "scope": "static-preview-only",
+  "sourceCommit": "ad64154b1bb97578f0b24b7e5aeeb600fb006734",
+  "sourceBlob": "275facdc59df2a49cc18f29d27106bdd9e6cf12d",
+  "assetCommit": "bb846e4939eead9742e3d7b16f03f0673c232fc6",
+  "icons": {
+    "m": "26c83f11ad7c723029d42339bf1090b9236b0e03",
+    "z": "b150fc4db07ab897d80854c1d9ec8c3589c27225"
+  },
+  "labels": [
+    "Egészség",
+    "Biztonság",
+    "Utazás",
+    "Szórakozás",
+    "Bevásárlás",
+    "Sport",
+    "Digitális tárca",
+    "Kapcsolatok",
+    "Háztartás",
+    "Táplálkozás",
+    "Aktivitás",
+    "Alvás"
+  ],
+  "protected": [
+    "original navigation IDs",
+    "original green SC icon",
+    "native red-white shield",
+    "nutrition red glyph",
+    "sleep amber glyph"
+  ],
+  "escape": "../theme-studio/original-safe.html",
+  "productionChanged": false,
+  "hero": "existing Wave and canonical SHO monogram; photographic hero not implemented",
+  "visualApproval": "pending"
+}
