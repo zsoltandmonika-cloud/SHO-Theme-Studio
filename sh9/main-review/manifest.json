@@ -44,6 +44,7 @@
       "bytes": 86814
     }
   },
-  "previewRevision": 8,
-  "backoutCommit": "f179b03f53b9e2f7fd2043caa663d84f4cfcfc7e"
+  "previewRevision": 9,
+  "backoutCommit": "61ad5c4b48421dc65c82137d0831846b23c0e2aa",
+  "heroRendering": "Direct img, native brand fallback, both exact V8 assets retained"
 }

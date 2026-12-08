@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../..');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.avif':'image/avif','.png':'image/png','.json':'application/json'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.avif':'image/avif','.webp':'image/webp','.png':'image/png','.json':'application/json'};
 const server=http.createServer((req,res)=>{try{
  const u=new URL(req.url,'http://localhost'),rel=decodeURIComponent(u.pathname).replace(/^\/SHO-Theme-Studio\//,'');
  if(!u.pathname.startsWith('/SHO-Theme-Studio/')){res.writeHead(404).end();return}
@@ -105,6 +105,22 @@ const server=http.createServer((req,res)=>{try{
  await phone.locator('#mobileEscape').tap();await phone.waitForURL('**/original-safe.html');
  check('mobile emergency escape',await phone.locator('iframe[sandbox]').count()===1);
  await mobile.close();
+ // Targeted Main Page visual gate (the old Studio tests never loaded this page).
+ for(const [profile,slug] of [['m','rose-gold'],['z','silver']]){
+  const review=await context.newPage();
+  await review.goto(origin+'/SHO-Theme-Studio/sh9/main-review/?profile='+profile+'&rev=9');
+  const frame=review.frameLocator('#device');
+  const photo=frame.locator('img.sho-photo-hero-v9');
+  await photo.waitFor({state:'visible'});
+  await photo.evaluate(async img=>{await img.decode()});
+  check(slug+' actual Hero decoded',await photo.evaluate(img=>img.complete&&img.naturalWidth===901&&img.naturalHeight===373));
+  check(slug+' Hero exact asset',await photo.evaluate((img,s)=>img.currentSrc.endsWith('/assets/sho-hero-'+s+'-reference.webp'),slug));
+  check(slug+' Hero visible area',await photo.evaluate(img=>{const r=img.getBoundingClientRect();const s=getComputedStyle(img);return r.width>370&&r.height>145&&s.visibility==='visible'&&Number(s.opacity)===1}));
+  check(slug+' 12 original tiles',await frame.locator('.module-grid>.tile').count()===12);
+  await photo.evaluate(img=>img.ownerDocument.fonts.ready);
+  await review.locator('#device').screenshot({path:path.join(out,'main-v9-'+slug+'.png')});
+  await review.close();
+ }
  check('no external network requests',external===0);check('no service workers created',workers.length===0);check('no uncaught parent JS errors: '+errors.join(' | '),errors.length===0);
  }finally{fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({passed:report.length,checks:report},null,2));await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
