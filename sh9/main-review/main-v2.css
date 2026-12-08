@@ -71,3 +71,19 @@ html[data-main-review="v2"] body[data-lp-module="launcher"]>.shell>.head.hero>.b
 html[data-main-review="v2"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]{height:calc(62px + env(safe-area-inset-bottom,0px))!important}
 }
 @media(max-width:350px){html[data-main-review="v2"] body[data-lp-module="launcher"] .head .sho-dock-flags button{min-width:23px!important;width:23px!important;font-size:17px!important}}
+
+
+/* V4: compact information capsule; independent from tile row sizing.
+   Keep the same five original Quick Launch and Taskbar actions in both skins. */
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info{background:var(--sho-bar-surface)!important;border:1.5px solid var(--sho-bar-edge)!important;border-radius:22px!important;box-shadow:var(--sho-bar-shadow)!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info>button,html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info>#sh9CalendarCell{justify-content:center!important;gap:3px!important;padding:5px 7px!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info>button:nth-child(-n+2)>strong,html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info #sh9CalendarSummary{margin-top:0!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info b{font-size:9.5px!important;line-height:1.15!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info strong,html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info #sh9CalendarValue{font-size:11px!important;line-height:1.15!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info small,html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info #sh9CalendarSub{font-size:9px!important;line-height:1.15!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button:not([data-sho-smart-connect])>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px!important}
+@media(max-width:600px) and (orientation:portrait){
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]{--ql-hero-h:clamp(170px,30dvh,275px);--sho-info-h:clamp(52px,6.1dvh,58px);--ql-home-row:clamp(45px,calc((100dvh - var(--ql-hero-h) - var(--sho-info-h) - 142px - env(safe-area-inset-bottom,0px))/4),110px)}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.info{height:var(--sho-info-h)!important;flex:0 0 var(--sho-info-h)!important;min-height:var(--sho-info-h)!important;max-height:var(--sho-info-h)!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.head.hero>.sho-unified-dock{height:56px!important}
+}
