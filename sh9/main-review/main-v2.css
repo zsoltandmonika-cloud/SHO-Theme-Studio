@@ -102,3 +102,9 @@ html[data-main-review="v2"][data-sho-quiet-luxury="on"][data-sh9-golden-profile=
    Surface alpha only; preserve text, icons, edges, geometry and controls. */
 html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>.module-board .module-grid>.tile{background:radial-gradient(ellipse at 9% 0%,color-mix(in srgb,var(--ql-glow) 29%,transparent),transparent 52%),radial-gradient(ellipse at 85% 100%,color-mix(in srgb,var(--ql-glow) 20%,transparent),transparent 49%),linear-gradient(145deg,color-mix(in srgb,var(--ql-surface) 70%,transparent),color-mix(in srgb,var(--ql-bg) 73%,transparent) 58%,color-mix(in srgb,var(--ql-surface) 70%,transparent))!important}
 html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]{position:fixed!important;bottom:5px!important}
+
+
+/* V7: coherent outlined reference taskbar, no changes to application handlers. */
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button:not([data-sho-smart-connect])>svg{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;flex:0 0 26px!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button#admin>svg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px!important}
+html[data-main-review="v2"][data-sho-quiet-luxury="on"] body[data-lp-module="launcher"]>.shell>nav.nav[data-sh9-golden-bottom-nav="on"]>button#admin{grid-column:5!important;justify-self:stretch!important}
